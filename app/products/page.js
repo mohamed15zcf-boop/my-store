@@ -9,52 +9,50 @@ export default function Products() {
   ];
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f3f4f6', padding: '20px' }}>
-      {/* الرأس */}
+    <main style={{ minHeight: '100vh', background: '#f3f4f6', padding: '20px', boxSizing: 'border-box' }}>
       <header style={{
         background: '#2563eb',
         color: 'white',
         padding: '20px',
         borderRadius: '8px',
         marginBottom: '30px',
-        textAlign: 'center'
+        textAlign: 'center',
       }}>
         <h1 style={{ fontSize: '32px', margin: 0 }}>🛍️ متجري</h1>
         <p style={{ margin: '10px 0 0 0' }}>المنتجات الأفضل</p>
       </header>
 
-      {/* المنتجات */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-        gap: '15px'
+        gap: '15px',
       }}>
         {products.map(product => (
-          <div
+          <article
             key={product.id}
             style={{
               background: 'white',
               padding: '20px',
               borderRadius: '8px',
               boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-              textAlign: 'center'
+              textAlign: 'center',
             }}
           >
             <div style={{ fontSize: '48px', marginBottom: '10px' }}>
               {product.emoji}
             </div>
-            <h3 style={{ fontSize: '16px', margin: '10px 0' }}>
+            <h2 style={{ fontSize: '16px', margin: '10px 0' }}>
               {product.name}
-            </h3>
-            <p style={{ 
-              fontSize: '20px', 
-              color: '#2563eb', 
+            </h2>
+            <p style={{
+              fontSize: '20px',
+              color: '#2563eb',
               fontWeight: 'bold',
-              margin: '10px 0'
+              margin: '10px 0',
             }}>
               {product.price}
             </p>
-            <button style={{
+            <button type="button" style={{
               background: '#2563eb',
               color: 'white',
               border: 'none',
@@ -63,13 +61,13 @@ export default function Products() {
               cursor: 'pointer',
               width: '100%',
               fontSize: '14px',
-              fontWeight: 'bold'
+              fontWeight: 'bold',
             }}>
               أضف للسلة
             </button>
-          </div>
+          </article>
         ))}
       </div>
-    </div>
+    </main>
   );
 }
